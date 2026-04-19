@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Canciones</title>
+   <style>
+body {
+    font-family: Arial;
+    background: #f5f5f5;
+}
+
+.container {
+    width: 80%;
+    margin: auto;
+}
+
+button {
+    background: #222;
+    color: white;
+    padding: 10px;
+    border: none;
+    margin: 5px;
+    cursor: pointer;
+}
+
+table {
+    width: 100%;
+    background: white;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <h1>Listado de canciones</h1>
+
+    <a class="button" th:href="@{/admin/dashboard}">Volver</a>
+    <a class="button" th:href="@{/admin/canciones/nueva}">Nueva canción</a>
+
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Título</th>
+            <th>Artista</th>
+            <th>Álbum</th>
+            <th>Duración</th>
+            <th>Género</th>
+            <th>Acciones</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="c : ${canciones}">
+            <td th:text="${c.id}"></td>
+            <td th:text="${c.titulo}"></td>
+            <td th:text="${c.artista}"></td>
+            <td th:text="${c.album}"></td>
+            <td th:text="${c.duracion}"></td>
+            <td th:text="${c.genero != null ? c.genero.nombre : 'Sin género'}"></td>
+            <td>
+                <a class="button" th:href="@{'/admin/canciones/editar/' + ${c.id}}">Editar</a>
+                <a class="button delete" th:href="@{'/admin/canciones/eliminar/' + ${c.id}}"
+                   onclick="return confirm('¿Eliminar canción?')">Eliminar</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <table>
+    <thead>
+        <tr>
+            <th>Título</th>
+            <th>Artista</th>
+            <th>Álbum</th>
+            <th>Género</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr th:each="c : ${canciones}">
+            <td th:text="${c.titulo}"></td>
+            <td th:text="${c.artista}"></td>
+            <td th:text="${c.album}"></td>
+            <td th:text="${c.genero.nombre}"></td>
+            <td>
+                <a th:href="@{'/admin/canciones/editar/' + ${c.id}}">Editar</a>
+                <a th:href="@{'/admin/canciones/eliminar/' + ${c.id}}">Eliminar</a>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulario Canción</title>
+    <style>
+        body { font-family: Arial, sans-serif; background:#f4f4f4; padding: 20px; }
+        .container {
+            background: white; padding: 25px; border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,.1); max-width: 600px; margin: auto;
+        }
+        input, select, button {
+            width: 100%; padding: 10px; margin-top: 10px; box-sizing: border-box;
+        }
+        button {
+            background: #222; color: white; border: none; cursor: pointer;
+        }
+        a {
+            display: inline-block; margin-top: 15px; text-decoration: none; color: #222;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1 th:text="${cancion.id == null ? 'Nueva canción' : 'Editar canción'}"></h1>
+
+    <form th:action="@{/admin/canciones/guardar}" th:object="${cancion}" method="post">
+        <input type="hidden" th:field="*{id}">
+
+        <input type="text" th:field="*{titulo}" placeholder="Título" required>
+        <input type="text" th:field="*{artista}" placeholder="Artista" required>
+        <input type="text" th:field="*{album}" placeholder="Álbum">
+        <input type="text" th:field="*{duracion}" placeholder="Duración">
+        <input type="text" th:field="*{urlAudio}" placeholder="URL audio">
+        <input type="text" th:field="*{portadaUrl}" placeholder="URL portada">
+
+        <select name="generoId" required>
+            <option value="">Selecciona un género</option>
+            <option th:each="g : ${generos}"
+                    th:value="${g.id}"
+                    th:text="${g.nombre}"
+                    th:selected="${cancion.genero != null and cancion.genero.id == g.id}">
+            </option>
+        </select>
+
+        <button type="submit">Guardar canción</button>
+    </form>
+
+    <a th:href="@{/admin/canciones}">Volver al listado</a>
+</div>
+</body>
+</html>

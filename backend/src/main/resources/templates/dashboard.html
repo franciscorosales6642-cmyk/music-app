@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; background:#f4f4f4; padding: 20px; }
+        .box {
+            background: white; padding: 20px; border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,.1); max-width: 800px; margin: auto;
+        }
+        .stats { display: flex; gap: 20px; margin: 20px 0; }
+        .card {
+            flex: 1; background: #eee; padding: 20px; border-radius: 8px; text-align: center;
+        }
+        a.button {
+            display: inline-block; padding: 10px 15px; background: #222; color: white;
+            text-decoration: none; border-radius: 6px; margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+<div class="box">
+    <h1>Bienvenido, <span th:text="${adminNombre}"></span></h1>
+    <div class="stats">
+        <div class="card">
+            <h3>Total canciones</h3>
+            <p th:text="${totalCanciones}"></p>
+        </div>
+        <div class="card">
+            <h3>Total géneros</h3>
+            <p th:text="${totalGeneros}"></p>
+        </div>
+    </div>
+
+    <a class="button" th:href="@{/admin/canciones}">Ver canciones</a>
+    <a class="button" th:href="@{/admin/canciones/nueva}">Registrar canción</a>
+    <a class="button" th:href="@{/logout}">Cerrar sesión</a>
+</div>
+</body>
+</html>

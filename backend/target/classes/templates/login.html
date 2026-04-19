@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Login Administrador</title>
+    <style>
+        body { font-family: Arial, sans-serif; background:#f4f4f4; }
+        .container {
+            width: 350px; margin: 100px auto; background: white;
+            padding: 25px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,.1);
+        }
+        input, button {
+            width: 100%; padding: 10px; margin-top: 10px; box-sizing: border-box;
+        }
+        button {
+            background: #222; color: white; border: none; cursor: pointer;
+        }
+        .error { color: red; margin-top: 10px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Login Administrador</h2>
+    <form th:action="@{/login}" method="post">
+        <input type="email" name="email" placeholder="Correo" required>
+        <input type="password" name="password" placeholder="Contraseña" required>
+        <button type="submit">Entrar</button>
+    </form>
+    <p class="error" th:if="${error}" th:text="${error}"></p>
+</div>
+</body>
+</html>
